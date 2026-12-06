@@ -42,6 +42,13 @@ layout: default
 
       <section class="page__content" itemprop="text">
         {{ content }}
+        {% if page.slidesurl or page.videourl %}
+          <p>
+            {% if page.slidesurl %}<a href="{{ page.slidesurl | escape }}">Slides</a>{% endif %}
+            {% if page.slidesurl and page.videourl %} | {% endif %}
+            {% if page.videourl %}<a href="{{ page.videourl | escape }}">Video</a>{% endif %}
+          </p>
+        {% endif %}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
 
