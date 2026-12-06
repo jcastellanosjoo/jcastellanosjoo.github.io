@@ -57,23 +57,45 @@ When you are initially working on your website, it is very useful to be able to 
 
     Gems are installed in `vendor/bundle`, and the local configuration is saved in `.bundle/config`. Both directories are ignored by Git. Keep `Gemfile.lock` in version control: it records the dependency versions needed to reproduce the build. Use `bundle install` when returning to the project; update dependencies deliberately with `bundle update` and review the resulting lockfile changes. Do not delete the lockfile as a troubleshooting step.
 
-1. Run `make build` to verify the site, or `make` to preview it at `http://localhost:4000/~jose.castellanosjoo/` on the `cs.unm.edu` branch. The preview rebuilds automatically after Markdown and HTML changes. Restart it after changing `_config.yml`.
+1. Run `make build` to verify the GitHub Pages version, or `make` to preview it at `http://localhost:4000/`. Use `make localhost-unm` to preview the UNM version at `http://localhost:4000/~jose.castellanosjoo/`. The preview rebuilds automatically after Markdown and HTML changes. Restart it after changing a configuration file.
 
-### UNM server deployment
+### Shared content and hosting configurations
 
-The `cs.unm.edu` branch publishes at
-`https://www.cs.unm.edu/~jose.castellanosjoo/`. Its `_config.yml` uses
+Maintain all website content and templates on `master`. Both hosting locations
+build from the same source; there is no need to merge content between deployment
+branches. The existing `cs.unm.edu` branch is retained for history and is no longer
+needed for routine updates.
+
+`_config.yml` contains the shared settings and GitHub Pages defaults:
+`url: https://jcastellanosjoo.github.io` and an empty `baseurl`.
+`_config.unm.yml` overrides only the hosting settings with
 `url: https://www.cs.unm.edu` and `baseurl: /~jose.castellanosjoo`.
 Keep resource paths such as `/files/slides.pdf` independent of the account name;
-the templates add the configured base URL prefix when rendering links.
+the templates add the selected base URL prefix when rendering links.
 
-Run `make deploy` to build and upload the site using SSH. The Makefile defaults
-are `DEPLOY_USER=jose.castellanosjoo`, `DEPLOY_HOST=moons.cs.unm.edu`, and
-`DEPLOY_PATH=~/public_html/`. These can be overridden on the command line.
-Run `make -n deploy` to inspect the commands without uploading anything.
+| Command | Result |
+| --- | --- |
+| `make build` or `make build-github` | Build GitHub Pages into `_site_github/` |
+| `make build-unm` | Build UNM into `_site_unm/` |
+| `make build-github build-unm` | Verify both configurations with one CV refresh |
+| `make localhost` | Preview GitHub Pages locally |
+| `make localhost-unm` | Preview UNM locally |
+| `make deploy-unm` | Build and upload the UNM version using SSH |
 
-The GitHub Pages workflow is restricted to `master`, including manual runs.
-It does not upload the UNM branch to GitHub Pages or the UNM server.
+Local previews use `_site/`, keeping localhost URLs and development rebuilds
+separate from both production outputs.
+
+`make deploy` is an alias for `make deploy-unm`. Uploads use
+`DEPLOY_USER=jose.castellanosjoo`, `DEPLOY_HOST=moons.cs.unm.edu`, and
+`DEPLOY_PATH=~/public_html/` by default. These variables can be overridden on the
+command line. Use `make -n deploy-unm` to inspect the commands without uploading.
+
+For each update, create a short-lived branch from `master`, make and review the
+changes, verify both builds, then merge back into `master`. Push CV repository
+changes before recording their submodule commit in the website. Pushing `master`
+builds both hosting configurations and publishes the GitHub Pages output.
+Run `make deploy-unm` when you want to publish the same content on the UNM server.
+No UNM credentials are needed by the GitHub Pages workflow.
 
 ### JavaScript assets
 
@@ -87,8 +109,8 @@ navigation and theme controls. Plotly and its theme data load only on pages with
 
 Both CV download links use `/files/cv/cv.pdf`. The PDF comes from the public
 `typesAreSpaces/cv` submodule, tracking its `main` branch over HTTPS.
-`make build`, `make localhost` (also the default `make` target), and `make deploy`
-refresh that submodule before building or starting a preview. Run `make update-cv`
+All build, preview, and UNM deployment targets refresh that submodule before
+building or starting a preview. `make` defaults to `make localhost`. Run `make update-cv`
 to refresh it while a preview is already running. The update stops on network or
 checkout errors, or if `cv.pdf` is missing or invalid, instead of building with a
 missing download. Local changes that would be overwritten are not forced away.
@@ -97,7 +119,8 @@ contain the website's recorded CV commit. Push CV commits before deploying the
 website so automatic refreshes cannot revert an unpublished CV update.
 
 On `master`, the GitHub Actions workflow in `.github/workflows/deploy.yml` refreshes the CV,
-builds the site, checks that the published PDF matches, and deploys on pushes to
+builds both hosting configurations, verifies their CV PDFs, and deploys the
+GitHub Pages version on pushes to
 `master` or manual runs. In the repository's **Settings → Pages → Build and
 deployment**, select **GitHub Actions** as the source to use this workflow.
 CV-only changes appear on the next website deployment; they do not trigger one.

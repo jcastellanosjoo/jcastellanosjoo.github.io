@@ -1,0 +1,3 @@
+# Apply after _config.yml when building or previewing the UNM deployment.
+url: "https://www.cs.unm.edu"
+baseurl: "/~jose.castellanosjoo"

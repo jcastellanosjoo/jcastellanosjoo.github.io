@@ -25,16 +25,18 @@ jobs:
           bundler-cache: true
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Refresh CV and build site
-        run: make build
+      - name: Refresh CV and build both hosting configurations
+        run: make build-github build-unm
         env:
           JEKYLL_ENV: production
       - name: Verify published CV
-        run: cmp files/cv/cv.pdf _site/files/cv/cv.pdf
+        run: |
+          cmp files/cv/cv.pdf _site_github/files/cv/cv.pdf
+          cmp files/cv/cv.pdf _site_unm/files/cv/cv.pdf
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: _site_github
 
   deploy:
     needs: build

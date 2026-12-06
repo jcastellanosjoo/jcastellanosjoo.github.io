@@ -1,6 +1,8 @@
 # Ignore the contents of the _site directory and other cache directories
 public_html/
 _site/
+_site_github/
+_site_unm/
 .sass-cache/
 
 # Ignore the directory for local files during development
