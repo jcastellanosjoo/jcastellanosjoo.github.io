@@ -90,6 +90,20 @@ separate from both production outputs.
 `DEPLOY_PATH=~/public_html/` by default. These variables can be overridden on the
 command line. Use `make -n deploy-unm` to inspect the commands without uploading.
 
+Deployment sends SSH keepalives every 30 seconds, retains partial transfers for
+retries, and delays updates and deletions until after the transfer. Override
+`DEPLOY_SSH` to customize SSH options. If SSH reports “Connection reset by peer”
+or “Broken pipe,” first test an interactive login:
+
+```bash
+ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=6 jose.castellanosjoo@moons.cs.unm.edu
+```
+
+Authenticate in your terminal if prompted, then run `exit` and retry
+`make deploy-unm`. A connection reset is a transport or server issue; keepalives
+and resuming help with interruptions but cannot resolve a rejected login or a
+server-side disconnect. If interactive SSH also resets, check with UNM CS support.
+
 For each update, create a short-lived branch from `master`, make and review the
 changes, verify both builds, then merge back into `master`. Push CV repository
 changes before recording their submodule commit in the website. Pushing `master`

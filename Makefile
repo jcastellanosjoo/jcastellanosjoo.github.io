@@ -3,6 +3,7 @@
 DEPLOY_USER ?= jose.castellanosjoo
 DEPLOY_HOST ?= moons.cs.unm.edu
 DEPLOY_PATH ?= ~/public_html/
+DEPLOY_SSH ?= ssh -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=6
 
 localhost: update-cv
 	bundle exec jekyll serve --config _config.yml --destination _site -l -H localhost --verbose
@@ -24,7 +25,7 @@ update-cv:
 deploy: deploy-unm
 
 deploy-unm: build-unm
-	rsync -avz --delete _site_unm/ "$(DEPLOY_USER)@$(DEPLOY_HOST):$(DEPLOY_PATH)"
+	rsync -avz --partial --delay-updates --delete-after -e "$(DEPLOY_SSH)" _site_unm/ "$(DEPLOY_USER)@$(DEPLOY_HOST):$(DEPLOY_PATH)"
 
 clean:
 	rm -rf _site
