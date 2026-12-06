@@ -1,10 +1,13 @@
-.PHONY: clean 
+.PHONY: localhost build deploy clean update-cv
 
-localhost:
+localhost: update-cv
 	bundle exec jekyll serve -l -H localhost --verbose
 
-build:
+build: update-cv
 	bundle exec jekyll build  
+
+update-cv:
+	bash scripts/update-cv.sh
 
 deploy: 
 	make clean

@@ -59,6 +59,27 @@ When you are initially working on your website, it is very useful to be able to 
 
 1. Run `make build` to verify the site, or `make` to preview it at `http://localhost:4000`. The preview rebuilds automatically after Markdown and HTML changes. Restart it after changing `_config.yml`.
 
+### CV downloads and deployment
+
+Both CV download links use `/files/cv/cv.pdf`. The PDF comes from the public
+`typesAreSpaces/cv` submodule, tracking its `main` branch over HTTPS.
+`make build`, `make localhost` (also the default `make` target), and `make deploy`
+refresh that submodule before building or starting a preview. Run `make update-cv`
+to refresh it while a preview is already running. The update stops on network or
+checkout errors, or if `cv.pdf` is missing or invalid, instead of building with a
+missing download. Local changes that would be overwritten are not forced away.
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` refreshes the CV,
+builds the site, checks that the published PDF matches, and deploys on pushes to
+`master` or manual runs. In the repository's **Settings → Pages → Build and
+deployment**, select **GitHub Actions** as the source to use this workflow.
+CV-only changes appear on the next website deployment; they do not trigger one.
+The latest CV commit can differ from the submodule commit recorded in the website
+repository, so a local refresh may show `files/cv` as modified in `git status`.
+
+When running Jekyll directly or using Docker, run `make update-cv` on the host
+first; those entry points do not automatically refresh the CV.
+
 ## Using Docker
 
 Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.
