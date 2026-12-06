@@ -1,8 +1,7 @@
 ---
 title: "Bosque Transpiler to $$F^{*}$$"
-excerpt: "Prototypical implementation of a transpiler embedding a subset
-of the Bosque semantics into the Proof-oriented programming language
-$$F^{*}$$.
+excerpt: "A prototype transpiler that embeds a subset of Bosque semantics
+into the proof-oriented programming language $$F^{*}$$.
 [Code](https://github.com/typesAreSpaces/BosqueLanguage/tree/fstar-implementation)"
 collection: software
 tags:
@@ -11,6 +10,5 @@ tags:
 order: 1
 ---
 
-The code is avaible
-[here](https://github.com/typesAreSpaces/BosqueLanguage/tree/fstar-implementation)
+[Source code](https://github.com/typesAreSpaces/BosqueLanguage/tree/fstar-implementation).
 

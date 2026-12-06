@@ -2,7 +2,7 @@
 permalink: /markdown/
 title: "Markdown"
 author_profile: true
-redirect_from: 
+redirect_from:
   - /md/
   - /markdown.html
 ---
@@ -26,25 +26,25 @@ redirect_from:
 
 ## Tips and hints
 
-* Name a file ".md" to have it render in markdown, name it ".html" to render in HTML.
-* Go to the [commit list](https://github.com/academicpages/academicpages.github.io/commits/master) (on your repo) to find the last version GitHub built with Jekyll. 
+* Use a `.md` extension for Markdown files and a `.html` extension for HTML files.
+* Go to your repository’s commit list to find the last version GitHub built with Jekyll.
   * Green check: successful build
   * Orange circle: building
   * Red X: error
   * No icon: not built
 
-* Academic Pages uses [Jekyll Kramdown](https://jekyllrb.com/docs/configuration/markdown/), GitHub Flavored Markdown (GFM) parser, which is similar to the version of Markdown used on GitHub, but may have some minor differences. 
-  * Some of emoji supported on GitHub should be supposed via the [Jemoji](https://github.com/jekyll/jemoji) plugin :computer:.
+* Academic Pages uses [kramdown](https://jekyllrb.com/docs/configuration/markdown/) with the GitHub Flavored Markdown (GFM) parser. Its output is similar to Markdown on GitHub, with some minor differences.
+  * Some emoji supported on GitHub are available through the [Jemoji](https://github.com/jekyll/jemoji) plugin :computer:.
   * The best list of the supported emoji can be found in the [Emojis for Jekyll via Jemoji](https://www.fabriziomusacchio.com/blog/2021-08-16-emojis_for_Jekyll/#computer) blog post.
 
-* While GitHub Pages prevents server side code from running, client-side scripts are supported.
+* While GitHub Pages prevents server-side code from running, client-side scripts are supported.
   * This means that Google Analytics is supported, and [the wiki](https://github.com/academicpages/academicpages.github.io/wiki/Adding-Google-Analytics) should contain the most up-to-date information on getting it working.
 
-* Your CV can be written using either Markdown ([preview](https://academicpages.github.io/cv/)) or generated via JSON ([preview](https://academicpages.github.io/cv-json/)) and the layouts are slightly different. You can update the path to the one being used in `_data/navigation.yml` with the JSON formatted CV being hidden by default.
+* The theme supports CVs written in Markdown or generated from JSON. This site uses a [Markdown CV](/cv/); its legacy JSON CV page redirects there. The navigation links are configured in `_data/navigation.yml`.
 
- * The [Liquid syntax guide](https://shopify.github.io/liquid/tags/control-flow/) is a useful guide for those that want to add functionality to the template or to become contributors to the [template on GitHub](https://github.com/academicpages/academicpages.github.io).
+ * The [Liquid syntax guide](https://shopify.github.io/liquid/tags/control-flow/) is a useful guide for anyone who wants to extend the template or contribute to the [template on GitHub](https://github.com/academicpages/academicpages.github.io).
 
-## MathJax 
+## MathJax
 
 Support for MathJax (version 3.* via [jsDelivr](https://www.jsdelivr.com/), [documentation](https://docs.mathjax.org/en/latest/)) is included in the template:
 
@@ -57,12 +57,12 @@ $$
 }
 $$
 
-The default delimiters of `$$...$$` and `\\[...\\]` are supported for displayed mathematics, while `\\(...\\)` should be used for in-line mathematics (ex., \\(a^2 + b^2 = c^2\\))
+The default delimiters of `$$...$$` and `\\[...\\]` are supported for displayed mathematics, while `\\(...\\)` should be used for inline mathematics (ex., \\(a^2 + b^2 = c^2\\))
 
-**Note** that since Academic Pages uses Markdown which cases some interference with MathJax and LaTeX for escaping characters and new lines, although [some workarounds exist](https://math.codidact.com/posts/278763/278772#answer-278772). In some cases, such as when you are including MathJax in a `citation` field for publications, it may be necessary to use `\(...\)` for inline delineation.
+**Note:** Markdown can interfere with MathJax and LaTeX when escaping characters or handling line breaks, although [some workarounds exist](https://math.codidact.com/posts/278763/278772#answer-278772). In some cases, such as when you are including MathJax in a `citation` field for publications, it may be necessary to use `\(...\)` as inline delimiters.
 
 ## Mermaid diagrams
-Academic Pages includes support for [Mermaid diagrams](https://mermaid.js.org/) (version 11.* via [jsDelivr](https://www.jsdelivr.com/)) and in addition to their [tutorials](https://mermaid.js.org/ecosystem/tutorials.html) and [GitHub documentation](https://github.com/mermaid-js/mermaid) the basic syntax is as follows:
+Academic Pages includes support for [Mermaid diagrams](https://mermaid.js.org/) (version 11.* via [jsDelivr](https://www.jsdelivr.com/)) with [tutorials](https://mermaid.js.org/ecosystem/tutorials.html) and [documentation on GitHub](https://github.com/mermaid-js/mermaid). The basic syntax is:
 
 ```markdown
     ```mermaid
@@ -71,14 +71,14 @@ Academic Pages includes support for [Mermaid diagrams](https://mermaid.js.org/) 
     ```
 ```
 
-Which produces the following plot with the [default theme](https://mermaid.js.org/config/theming.html) applied:
+This produces the following plot with the [default theme](https://mermaid.js.org/config/theming.html) applied:
 
 ```mermaid
 graph LR
 A-->B
 ```
 
-While a more advanced plot with the `forest` theme applied looks like the following:
+A more advanced plot with the `forest` theme looks like this:
 
 ```mermaid
 ---
@@ -93,9 +93,9 @@ graph TD;
 ```
 
 ## Plotly
-Academic Pages includes support for Plotly diagrams via a hook in the Markdown code elements, although those that are comfortable with HTML and JavaScript can also access it [via those routes](https://plotly.com/javascript/getting-started/). Plotly is included via an `npm` [package](https://www.npmjs.com/package/plotly.js?activeTab=readme) and is distributed as part of the minimized JavaScript that is part of the template.
+This site supports Plotly charts in Markdown code blocks. You can also use Plotly [directly from HTML and JavaScript](https://plotly.com/javascript/getting-started/). Plotly is installed through an `npm` [package](https://www.npmjs.com/package/plotly.js?activeTab=readme) and loads only on pages containing Plotly code blocks.
 
-In order to render a Plotly plot via Markdown the relevant plot data need to be added as follows:
+To render a Plotly chart in Markdown, add the plot data as follows:
 
 ```markdown
     ```plotly
@@ -116,10 +116,10 @@ In order to render a Plotly plot via Markdown the relevant plot data need to be 
     ```
 ```
 
-**Important!** Since the data is parsed as JSON *all* of the keys will need to be quoted for the plot to render. The use of a tool like [JSONLint](https://jsonlint.com/) to check syntax is highly recommended.
+**Important!** Because the data is parsed as JSON, *all* keys must be quoted for the plot to render. The use of a tool like [JSONLint](https://jsonlint.com/) to check syntax is highly recommended.
 {: .notice}
 
-Which produces the following:
+This produces the following:
 ```plotly
 {
   "data": [
@@ -137,7 +137,7 @@ Which produces the following:
 }
 ```
 
-Essentially what is taking place is that the [Plotly attributes](https://plotly.com/javascript/reference/index/) are being taken from the code block as JSON data, parsed, and passed to Plotly along with a theme that matches the current site theme (i.e., a light theme, or a dark theme). This allows all plots that can be described via the `data` attribute to rendered with some limitations for the theme of the plot.
+The [Plotly attributes](https://plotly.com/javascript/reference/index/) in the code block are parsed as JSON and passed to Plotly with a theme matching the site’s light or dark appearance. This supports plots described through the `data` attribute, with some limitations on theme customization.
 
 ```plotly
 {
@@ -232,7 +232,7 @@ Academic Pages uses [kramdown](https://kramdown.gettalong.org/index.html) for Ma
 
 ## Blockquotes
 
-Single line blockquote:
+Single-line blockquote:
 
 > Quotes are cool.
 
@@ -268,15 +268,15 @@ Startup
 :   A startup company or startup is a company or temporary organization designed to search for a repeatable and scalable business model.
 
 #dowork
-:   Coined by Rob Dyrdek and his personal body guard Christopher "Big Black" Boykins, "Do Work" works as a self motivator, to motivating your friends.
+:   Coined by Rob Dyrdek and his personal bodyguard Christopher "Big Black" Boykins, "Do Work" can motivate both you and your friends.
 
 Do It Live
 :   I'll let Bill O'Reilly [explain](https://www.youtube.com/watch?v=O_HyZ5aW76c "We'll Do It Live") this one.
 
 ## Unordered Lists (Nested)
 
-  * List item one 
-      * List item one 
+  * List item one
+      * List item one
           * List item one
           * List item two
           * List item three
@@ -290,8 +290,8 @@ Do It Live
 
 ## Ordered List (Nested)
 
-  1. List item one 
-      1. List item one 
+  1. List item one
+      1. List item one
           1. List item one
           2. List item two
           3. List item three
@@ -305,25 +305,25 @@ Do It Live
 
 ## Buttons
 
-Make any link standout more when applying the `.btn` class.
+Make a link stand out by applying the `.btn` class.
 
 ## Notices
 
 Basic notices or call-outs are supported using the following syntax:
 
 ```markdown
-**Watch out!** You can also add notices by appending `{: .notice}` to the line following paragraph.
+**Watch out!** You can also add notices by appending `{: .notice}` on the line following a paragraph.
 {: .notice}
 ```
 
-which wil render as:
+This renders as:
 
-**Watch out!** You can also add notices by appending `{: .notice}` to the line following paragraph.
+**Watch out!** You can also add notices by appending `{: .notice}` on the line following a paragraph.
 {: .notice}
 
 ### Footnotes
 
-Footnotes can be useful for clarifying points in the text, or citing information.[^1] Markdown support numeric footnotes, as well as text as long as the values are unique.[^note]
+Footnotes can clarify points in the text or cite sources.[^1] Markdown supports numeric and text footnote labels, provided each label is unique.[^note]
 
 ```markdown
 This is the regular text.[^1] This is more regular text.[^note]
@@ -333,7 +333,7 @@ This is the regular text.[^1] This is more regular text.[^note]
 ```
 
 [^1]: Such as this footnote.
-[^note]: When using text for footnotes markers, no spaces are permitted in the name.
+[^note]: Text footnote labels cannot contain spaces.
 
 ## HTML Tags
 
@@ -375,7 +375,7 @@ print("Hello World!", quote = FALSE)
 
 ### Details Tag (collapsible sections)
 
-The HTML `<details>` tag works well with Markdown and allows you to include collapsible sections, see [W3Schools](https://www.w3schools.com/tags/tag_details.asp) for more information on how to use the tag.
+The HTML `<details>` tag works with Markdown and creates collapsible sections. See [W3Schools](https://www.w3schools.com/tags/tag_details.asp) for more information on how to use the tag.
 
 <details>
   <summary>Collapsed by default</summary>
@@ -399,9 +399,9 @@ Or, you can leave a section open by default by including the `open` attribute in
 </details>
 
 
-### Emphasize Tag
+### Emphasis Tag
 
-The emphasize tag should _italicize_ text.
+The emphasis tag should _italicize_ text.
 
 ### Insert Tag
 
@@ -409,7 +409,7 @@ This tag should denote <ins>inserted</ins> text.
 
 ### Keyboard Tag
 
-This scarcely known tag emulates <kbd>keyboard text</kbd>, which is usually styled like the `<code>` tag.
+This tag represents <kbd>keyboard text</kbd>, which is usually styled like the `<code>` tag.
 
 ### Preformatted Tag
 
@@ -431,7 +431,7 @@ This tag styles large blocks of code.
 
 ### Strike Tag
 
-This tag will let you <strike>strikeout text</strike>.
+This tag lets you <strike>strike out text</strike>.
 
 ### Strong Tag
 
@@ -439,18 +439,18 @@ This tag shows **bold text**.
 
 ### Subscript Tag
 
-Getting our science styling on with H<sub>2</sub>O, which should push the "2" down.
+In H<sub>2</sub>O, the subscript places the “2” below the baseline.
 
 ### Superscript Tag
 
-Still sticking with science and Isaac Newton's E = MC<sup>2</sup>, which should lift the 2 up.
+In E = MC<sup>2</sup>, the superscript places the “2” above the baseline.
 
 ### Variable Tag
 
-This allows you to denote <var>variables</var>.
+This tag denotes <var>variables</var>.
 
 ***
 **Footnotes**
 
-The footnotes in the page will be returned following this line, return to the section on <a href="#footnotes">Markdown Footnotes</a>.
+Footnotes appear below this line. Return to the section on <a href="#footnotes">Markdown Footnotes</a>.
 

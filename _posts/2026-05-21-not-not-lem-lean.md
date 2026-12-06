@@ -9,6 +9,6 @@ draft: true
 published: false
 ---
 
-The first time I saw the following exercise was in [OPLSS 2015](https://www.youtube.com/watch?v=OMzxl1c6pSo). A proof using the axiomatization of intuitionistic logic is the following:
+I first encountered the following exercise at [OPLSS 2015](https://www.youtube.com/watch?v=OMzxl1c6pSo). The following proof uses an axiomatization of intuitionistic logic:
 
 TODO

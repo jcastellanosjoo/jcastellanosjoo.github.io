@@ -1,7 +1,7 @@
 ---
 title: "SatQMCert"
-excerpt: "A maple package to compute certificates of members in
-Archimedean Saturated Quadratic Modules.
+excerpt: "A Maple package for computing membership certificates in
+Archimedean saturated quadratic modules.
 [Code](https://github.com/typesAreSpaces/SatQMCert)
 ![](/images/sat-qm-cert.png)"
 collection: software
@@ -12,54 +12,39 @@ tags:
 order: 7
 ---
 
-The code is available
-[here](https://github.com/typesAreSpaces/SatQMCert)
+[Source code](https://github.com/typesAreSpaces/SatQMCert).
 
-The package `SatQMCert` implements the algorithm in (Castellanos-Joo and
-Kapur 2026) to compute
-certificates of elements in saturated quadratic module. The algorithm
-is
-fully symbolic in the sense that it does not depend on numerical
-algorithm to obtain certificates.
+The `SatQMCert` package implements the algorithm in (Castellanos-Joo and Kapur 2026) for computing membership certificates in saturated quadratic modules. The algorithm is fully symbolic and does not rely on numerical algorithms to obtain certificates.
 
 ## Dependencies
 
 - [BasicLemma](https://github.com/typesAreSpaces/BasicLemma):
-  This maple package implements an algorithm of Lemma 2.1 in (Kuhlmann
+  This Maple package implements the algorithm from Lemma 2.1 of (Kuhlmann
   et al. 2005).
 - [StrictlyPositiveCert](https://github.com/typesAreSpaces/StrictlyPositiveCert):
-  This maple package implements the algorithm `Algorithm 4` proposed in
-  (Shang et al. 2025) which is used to compute certificates of strictly
-  positive polynomial on Archimedean quadratic modules.
-- (Optional)[RealCertify](https://gricad-gitlab.univ-grenoble-alpes.fr/magronv/RealCertify):
-  `RealCertify` is a maple package that also computes certificates of
-  strictly positive polynomial over Archimedean quadratic modules. It
-  can be used instead of `StrictlyPositiveCert` and it is used in some
-  comparision benchmarks.
+  This Maple package implements Algorithm 4 from (Shang et al. 2025), which computes certificates of strictly positive polynomials in Archimedean quadratic modules.
+- (Optional) [RealCertify](https://gricad-gitlab.univ-grenoble-alpes.fr/magronv/RealCertify):
+  `RealCertify` is a Maple package that also computes certificates of strictly positive polynomials over Archimedean quadratic modules. It can be used instead of `StrictlyPositiveCert` and is used in some comparison benchmarks.
 
 ## Installation
 
-Use the `make` command at the root of the project to produce the maple
-library file `SatQMCert.mla`. Then, load the `SatQMCert` package by
-adding the following two lines at the beginning of your maple file:
+Run `make` from the project root to produce the Maple library file `SatQMCert.mla`. Then, load the `SatQMCert` package by
+adding the following two lines at the beginning of your Maple file:
 
     libname := libname, "<PATH-TO-SATQMCERT>/SatQMCert.mla":
     with(SatQMCert):
 
 ## Usage and examples
 
-The command `certInQM` has the following inputs:
+The `certInQM` command takes the following inputs:
 
-- `f`: Denotes the input polynomial
-- `nat`: Denotes the set of natural generators associated to the
-  original generators
-- `a_0`: Denotes the minimum point in the semialgebraic set associated
-  to the original generators
-- `b_k`: Denotes the maximum point in the semialgebraic set associated
-  to the original generators
-- `x`: Denotes the free variable of the ring of univariate polynomial
+- `f`: The input polynomial
+- `nat`: The set of natural generators associated with the original generators
+- `a_0`: The minimum point of the semialgebraic set associated with the original generators
+- `b_k`: The maximum point of the semialgebraic set associated with the original generators
+- `x`: The variable of the univariate polynomial ring
 
-For examples, check the directory `tests`.
+See the `tests` directory for examples.
 
 ## References
 

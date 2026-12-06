@@ -4,7 +4,7 @@ layout: archive
 permalink: /archive-layout-with-content/
 ---
 
-A variety of common markup showing how the theme styles them.
+Examples of common markup and how the theme styles it.
 
 # Header one
 
@@ -20,7 +20,7 @@ A variety of common markup showing how the theme styles them.
 
 ## Blockquotes
 
-Single line blockquote:
+Single-line blockquote:
 
 > Quotes are cool.
 
@@ -51,15 +51,15 @@ Startup
 :   A startup company or startup is a company or temporary organization designed to search for a repeatable and scalable business model.
 
 #dowork
-:   Coined by Rob Dyrdek and his personal body guard Christopher "Big Black" Boykins, "Do Work" works as a self motivator, to motivating your friends.
+:   Coined by Rob Dyrdek and his personal bodyguard Christopher "Big Black" Boykins, "Do Work" can motivate both you and your friends.
 
 Do It Live
 :   I'll let Bill O'Reilly [explain](https://www.youtube.com/watch?v=O_HyZ5aW76c "We'll Do It Live") this one.
 
 ## Unordered Lists (Nested)
 
-  * List item one 
-      * List item one 
+  * List item one
+      * List item one
           * List item one
           * List item two
           * List item three
@@ -73,8 +73,8 @@ Do It Live
 
 ## Ordered List (Nested)
 
-  1. List item one 
-      1. List item one 
+  1. List item one
+      1. List item one
           1. List item one
           2. List item two
           3. List item three
@@ -88,7 +88,7 @@ Do It Live
 
 ## Buttons
 
-Make any link standout more when applying the `.btn` class.
+Make a link stand out by applying the `.btn` class.
 
 ## Notices
 
@@ -123,11 +123,11 @@ You will learn later on in these tests that `word-wrap: break-word;` will be you
 
 ### Strike Tag
 
-This tag will let you <strike>strikeout text</strike>.
+This tag lets you <strike>strike out text</strike>.
 
-### Emphasize Tag
+### Emphasis Tag
 
-The emphasize tag should _italicize_ text.
+The emphasis tag should _italicize_ text.
 
 ### Insert Tag
 
@@ -135,7 +135,7 @@ This tag should denote <ins>inserted</ins> text.
 
 ### Keyboard Tag
 
-This scarcely known tag emulates <kbd>keyboard text</kbd>, which is usually styled like the `<code>` tag.
+This tag represents <kbd>keyboard text</kbd>, which is usually styled like the `<code>` tag.
 
 ### Preformatted Tag
 
@@ -161,15 +161,15 @@ This tag shows **bold text**.
 
 ### Subscript Tag
 
-Getting our science styling on with H<sub>2</sub>O, which should push the "2" down.
+In H<sub>2</sub>O, the subscript places the “2” below the baseline.
 
 ### Superscript Tag
 
-Still sticking with science and Isaac Newton's E = MC<sup>2</sup>, which should lift the 2 up.
+In E = MC<sup>2</sup>, the superscript places the “2” above the baseline.
 
 ### Variable Tag
 
-This allows you to denote <var>variables</var>.
+This tag denotes <var>variables</var>.
 
 {% include base_path %}
 {% for post in site.pages %}

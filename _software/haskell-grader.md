@@ -1,7 +1,7 @@
 ---
 title: "haskell-grader"
-excerpt: "Haskell application to automatically evaluate student
-assignments for CS 357: Declarative Programming at UNM.
+excerpt: "A Haskell application for automatically evaluating student
+assignments in CS 357: Declarative Programming at UNM.
 [Code](https://github.com/typesAreSpaces/haskell-grader)"
 collection: software
 tags:
@@ -10,57 +10,45 @@ tags:
 order: 4
 ---
 
-The code is available
-[here](https://github.com/typesAreSpaces/haskell-grader)
+[Source code](https://github.com/typesAreSpaces/haskell-grader).
 
 ## Dependencies
 
 - stack
-- ghcup (needed for macOs)
+- ghcup (needed for macOS)
 
-It's recommended to install these packages using the `brew` package
-manager.
+On macOS, install these packages using the `brew` package manager.
 
 ## Build
 
-At the root of the project, execute the following command:
+From the project root, run:
 
     stack build
 
 ## Usage
 
-1.  Write a test case `testcase.hs`. The current format should use the
-    `Problem` data structure
-    defined in `src/Grader.hs`.
+1.  Write a test case in `testcase.hs` using the `Problem` data structure defined in `src/Grader.hs`.
 
-2.  To evaluate a single submission `submission.hs` execute the command
+2.  To evaluate a single submission, `submission.hs`, run:
 
 <!-- -->
 
     ./scripts/grader <PATH-TO-HASKELL-GRADER> testcase.hs submission.hs feedback with-errors <ENABLE-OVERWRITE>
 
-To evaluate a several submissions in the directory `submissions` execute
-the command
+To evaluate multiple submissions in the `submissions` directory, run:
 
     ./scripts/grader <PATH-TO-HASKELL-GRADER> testcase.hs submissions feedback with-errors <ENABLE-OVERWRITE>
 
-`feeback` and `with-errors` are directories where the feedback and
-copies of faulty submissions
-is stored. `<ENABLE-OVERWRITE>` is a variable that allows the grader to
-overwrite already existing feedback files by setting it to `1`. To
-disable this feature use `0`.
+`feedback` and `with-errors` are the directories where feedback and copies of faulty submissions are stored. `<ENABLE-OVERWRITE>` is a variable that allows the grader to
+overwrite existing feedback files by setting it to `1`. To disable overwriting, use `0`.
 
 ## Acknowledgements
 
-The following projects serve as inspiration for this project:
+The following projects inspired this work:
 
 - [haskell-autograder](https://github.com/danalizieors/haskell-autograder):
-  - Color support was taking from it.
-  - Overall design is similar but scores are given to each test instead
-    of each problem.
-  - This project uses string comparisions to test submissions. Our
-    project relies on the library
-    [hint](https://github.com/haskell-hint/hint) to evaluate haskell
-    code.
-- [haskelltester](https://github.com/sweirich/haskelltester):
+  - Color support was adapted from this project.
+  - The overall design is similar, but scores are assigned to individual tests rather than problems.
+  - Whereas haskell-autograder uses string comparisons to test submissions, this project uses the [hint](https://github.com/haskell-hint/hint) library to evaluate Haskell code.
+- [haskelltester](https://github.com/sweirich/haskelltester).
 
