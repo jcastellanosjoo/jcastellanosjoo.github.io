@@ -7,9 +7,9 @@ redirect_from:
   - /about.html
 ---
 
-Hello! I'm a recent Ph.D. graduate in computer science from the [University of New Mexico](https://www.unm.edu/). **I'm actively seeking postdoctoral research positions in computer algebra, formal methods, and verification.**
+Hello! I'm a postdoctoral researcher at the [University of New Mexico](https://www.unm.edu/), working under the supervision of [Prof. Pavithra Prabhakar](https://www.cs.unm.edu/~pprabhakar/). My current research focuses on the formal verification of quantum systems.
 
-I completed my Ph.D. under the supervision of [Prof. Deepak Kapur](https://www.cs.unm.edu/~kapur/). My research focuses on computing certificates of membership in univariate Archimedean quadratic modules. I defended my [Ph.D. thesis]({{ site.baseurl }}/files/thesis.pdf) on May 25, 2026.
+I completed my Ph.D. in computer science at the University of New Mexico under the supervision of [Prof. Deepak Kapur](https://www.cs.unm.edu/~kapur/). My doctoral research focused on computing certificates of membership in univariate Archimedean quadratic modules. I defended my [Ph.D. thesis]({{ site.baseurl }}/files/thesis.pdf) on May 25, 2026.
 
 I earned my bachelor's degree in electronics engineering from [Universidad de las Americas Puebla](https://www.udlap.mx/web/en/),
 where I was advised by [Prof. Mauricio Osorio Galindo](https://sites.google.com/site/osoriomauri/). My undergraduate thesis examined the paraconsistent logic $$C_1$$.
@@ -20,6 +20,7 @@ You can download my [CV]({{ site.baseurl }}/files/cv/cv.pdf).
 My research explores the interplay between algebra and logic, with applications to verification and computer science. My interests include:
 
 - Formal methods
+- Formal verification of quantum systems
 - Verification
 - Archimedean quadratic modules
 - Gröbner basis methods
@@ -27,4 +28,4 @@ My research explores the interplay between algebra and logic, with applications 
 - Non-classical logics
 
 ## Contact
-- Email: `jcastellanos34` at `gmail.com`
+- Email: [jabelcastellanosjoo@unm.edu](mailto:jabelcastellanosjoo@unm.edu)
