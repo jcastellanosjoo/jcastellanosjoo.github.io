@@ -5,9 +5,12 @@ permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
+  - /resume-json
 ---
 
 {% include base_path %}
+
+<p><a href="{{ base_path }}/files/cv/cv.pdf" class="btn btn--primary">Download CV as PDF</a></p>
 
 ## Education
 * Ph.D in Computer Science, University of New Mexico, 2026

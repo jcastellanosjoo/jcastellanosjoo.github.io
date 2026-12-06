@@ -59,6 +59,14 @@ When you are initially working on your website, it is very useful to be able to 
 
 1. Run `make build` to verify the site, or `make` to preview it at `http://localhost:4000`. The preview rebuilds automatically after Markdown and HTML changes. Restart it after changing `_config.yml`.
 
+### JavaScript assets
+
+After changing JavaScript, run `npm install --no-package-lock` and
+`npm run build:js`, then commit the generated `assets/js/main.min.js` and
+`assets/js/plotly.min.js` alongside the source changes. The regular bundle contains
+navigation and theme controls. Plotly and its theme data load only on pages with
+`plotly` code blocks.
+
 ### CV downloads and deployment
 
 Both CV download links use `/files/cv/cv.pdf`. The PDF comes from the public

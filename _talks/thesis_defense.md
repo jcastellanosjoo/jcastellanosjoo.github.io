@@ -7,7 +7,7 @@ collection: talks
 type: "Talk"
 permalink: /talks/thesis_defense
 venue: "Thesis Defense"
-date: 2026-03-25
+date: 2026-05-25
 location: "Albuquerque, New Mexico, USA"
 slidesurl: '/files/Thesis_Defense.pdf'
 videourl: 'https://www.youtube.com/watch?v=MPOVk7uQdSQ&t=219s'

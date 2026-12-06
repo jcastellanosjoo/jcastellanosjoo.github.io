@@ -134,7 +134,9 @@ in Section 3.5 of (Hodel 2013) we have that
 $$J$$ satisfies the Deduction theorem. A proof of the above is
 shown in the next theorem:
 
-Theorem 1: {#theorem1}
+<a id="theorem1"></a>
+
+Theorem 1:
 (Deduction theoreom for $$J$$)
 If $$\Gamma \cup \{ A \} \vdash_J B$$, then
 $$\Gamma \vdash_J A \rightarrow B$$
@@ -441,7 +443,9 @@ semantics
 for the system $$J$$. In fact, there are no finite smeantics
 for intuitionistic logic as we will observe with the following theorem:
 
-Lemma 1: {#lemma1}
+<a id="lemma1"></a>
+
+Lemma 1:
 For $$n \geq 2$$, let $$D_n$$ denote the formula:
 
 $$(p_1 \leftrightarrow p_2) \lor (p_1 \leftrightarrow p_3) \lor \dots \lor (p_1 \leftrightarrow p_n) \lor \dots$$
