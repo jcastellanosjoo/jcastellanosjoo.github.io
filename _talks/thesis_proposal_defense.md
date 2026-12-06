@@ -6,43 +6,13 @@ permalink: /talks/thesis_proposal_defense
 venue: "Thesis Proposal Defense"
 date: 2023-09-13
 location: "Albuquerque, New Mexico, USA"
-slidesurl: '/~jose.castellanosjoo/files/thesis-proposal-defense-v4.pdf'
+slidesurl: '/files/thesis-proposal-defense-v4.pdf'
 ---
-This thesis will study algorithms to compute certificates for members in
-compact quadratic modules in univariate polynomial rings and
-certificates for the Archimedean polynomial in the bivariate case. Our
-current results compute exact certificates (sums of squares multipliers)
-that certify the membership of a polynomial in a compact monogenic
-quadratic module. Our method is constructive and symbolic, thus exact.
-We provide bounds for the degree representation of our sums of squares
-certificates. Additionally, we compare our method with existing
-solutions involving numerical approaches. We plan to extend our methods
-to the general case of compact quadratic modules by finding reductions
-of a general compact quadratic module basis to a single generator that
-is included in the original quadratic module in consideration.
+This thesis will study algorithms for computing certificates of membership in compact quadratic modules in univariate polynomial rings, as well as certificates for the Archimedean polynomial in the bivariate case. Our current results produce exact certificates (sums of squares multipliers) that establish membership in a compact monogenic quadratic module. Our method is constructive and symbolic, and therefore exact. We provide degree bounds for the sums of squares representations and compare our method with existing numerical approaches. We plan to extend it to general compact quadratic modules by reducing their bases to a single generator contained in the original module.
 
-Real algebraic geometry has recently received a lot of attention in the
-formal methods community working with reasoning problems involving
-polynomial equalities and inequalities. These constraints appear
-naturally in areas such as software verification (Chen et al. 2019; Feng
-et al. 2017), hybrid systems (Wang et al. 2022; Prajna and Jadbabaie
-2004), and machine learning Chen et al. (2021). A fundamental aspect in
-verification is the ability to provide useful information to users to
-validate results, hence the need to provide checkable information in
-these algorithms. A characterization of the generator of compact
-monogenic quadratic modules in $$\mathbb{R}[x]$$
-was introduced in (Augustin 2008). While the structure of resulting
-polynomial provides information to decide membership, this
-representation does not provide information to compute the sums of
-squares multipliers of member of such quadratic modules.
+Real algebraic geometry has attracted substantial interest in the formal methods community, particularly for reasoning about polynomial equalities and inequalities. These constraints arise naturally in software verification (Chen et al. 2019; Feng et al. 2017), hybrid systems (Wang et al. 2022; Prajna and Jadbabaie 2004), and machine learning (Chen et al. 2021). Verification requires checkable results that users can validate. A characterization of the generator of compact monogenic quadratic modules in $$\mathbb{R}[x]$$ was introduced in (Augustin 2008). Although the structure of the resulting polynomial helps determine membership, it does not provide sums of squares multipliers for members of these modules.
 
-Our current result for the univariate case allows us to find
-certificates in a preorder structure for a basis with 2 generators
-introduced in (Shang et al. 2022). We plan to find certificates for the
-product of the two generators in order to have certificates in the
-quadratic module structure. For the bivariate case, we have solved the
-certificates problem for a monogenic case satisfying certain properties.
-We plan to generalize this result for more general cases.
+Our current univariate result computes certificates in a preordering for a basis with two generators introduced in (Shang et al. 2022). We plan to compute certificates for the product of the two generators to obtain certificates in the quadratic module. In the bivariate case, we have solved the certificate problem for a monogenic module satisfying certain properties and plan to extend the result to more general cases.
 
 # References
 

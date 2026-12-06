@@ -1,16 +1,23 @@
-.PHONY: clean 
+.PHONY: localhost build deploy clean update-cv
 
-localhost:
+DEPLOY_USER ?= jose.castellanosjoo
+DEPLOY_HOST ?= moons.cs.unm.edu
+DEPLOY_PATH ?= ~/public_html/
+
+localhost: update-cv
 	bundle exec jekyll serve -l -H localhost --verbose
 
-build:
+build: update-cv
 	bundle exec jekyll build  
 
+update-cv:
+	bash scripts/update-cv.sh
+
 deploy: 
-	make clean
-	make build
+	$(MAKE) clean
+	$(MAKE) build
 	mv _site public_html
-	rsync -avz --delete public_html/ jose.castellanosjoo@moons.cs.unm.edu:~/public_html/
+	rsync -avz --delete public_html/ "$(DEPLOY_USER)@$(DEPLOY_HOST):$(DEPLOY_PATH)"
 
 clean:
 	rm -rf _site

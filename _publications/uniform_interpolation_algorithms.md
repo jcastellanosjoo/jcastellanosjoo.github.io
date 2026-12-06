@@ -11,48 +11,20 @@ citation: 'Castellanos Joo, Jose A.. "Implementation of Uniform
 Interpolation Algorithms." (2021).
 https://digitalrepository.unm.edu/cs_etds/110'
 ---
-This thesis discusses algorithms for the uniform interpolation problem
-and presents their implementation for the following theories:
-(quantifier-free) equality with uninterpreted functions (EUF), unit
-two-variable per inequality (UTVPI), and theoretic aspects for the
-combination of the two previous theories. The uniform interpolation
-algorithms implemented in this thesis were originally proposed in (Kapur
-2017). Refutational proof-based solutions are the usual approach of many
-interpolation algorithms (Fuchs et al. 2009; McMillan 2011; McMillan
-2004). The approach taken in (Kapur 2017) relies on
-quantifier-elimination heuristics to construct a uniform interpolant
-using one of the two formulas involved in the interpolation problem. The
-latter makes it possible to study the complexity of the algorithms
-obtained compared to refutational-based solutions which rely on the
-efficiency of SMT solvers. It is not always possible to find a uniform
-interpolant for every formula in the combined theory of EUF and UTVPI
-(Calvanese et al. 2020). Hence, the thesis work implements an algorithm
-for a subset of formulas in the combined theory in which the existence
-of uniform interpolants is guaranteed. Additionally, the thesis work
-implements a Nelson-Oppen interpolation framework (Yorsh and Musuvathi
-2005) to combine the uniform interpolating algorithms in previous
-sections. The implementation uses Z3 (Moura and Bjørner 2008) for
-parsing purposes and satisfiability checking in the combination
-component of the thesis. Minor modifications were applied to Z3's enode
-data structure in order to label and distinguish formulas efficiently
-(i.e. distinguish A-part, B-part). The project can easily be integrated
-into the Z3 solver to extend its functionality for verification purposes
-using the Z3 plug-in module. The major results of the project are the
-following:
+This thesis studies algorithms for uniform interpolation in quantifier-free equality with uninterpreted functions (EUF) and unit two-variable-per-inequality (UTVPI) logic, as well as theoretical aspects of combining these theories. It implements algorithms originally proposed in (Kapur 2017).
 
-- Implementation of Kapur's uniform interpolating algorithm for theories
-  EUF and UTVPI.
+Many interpolation algorithms use refutational proofs (Fuchs et al. 2009; McMillan 2011; McMillan 2004). Kapur's approach instead uses quantifier-elimination heuristics to construct a uniform interpolant from one of the two formulas in the interpolation problem. This approach makes it possible to study the complexity of the resulting algorithms and compare them with refutational approaches, whose performance depends on the efficiency of SMT solvers.
 
-- Modification and implementation of Phase III in Kapur's uniform
-  interpolation algorithm for EUF. As a byproduct, an application in
-  membership testing of a conjunction of Horn clauses is obtained.
+Not every formula in the combined theory of EUF and UTVPI has a uniform interpolant (Calvanese et al. 2020). The thesis therefore implements an algorithm for a fragment in which uniform interpolants are guaranteed to exist. It also implements a Nelson–Oppen interpolation framework (Yorsh and Musuvathi 2005) to combine the uniform interpolation algorithms described in the preceding sections.
 
-- Experimental evidence of uniform interpolants is provided as well as
-  performance results of the implemented systems.
+The implementation uses Z3 (Moura and Bjørner 2008) for parsing and satisfiability checking in the combination component. Minor changes to Z3's enode data structure allow formulas to be labeled and distinguished efficiently, including their A-part and B-part. The project can be integrated into Z3 through its plug-in module to extend its verification capabilities.
 
-- An partially sound uniform interpolation algorithm for the combined
-  theory of EUF and UTVPI is proposed and proven correct for a suitable
-  fragment of the aforementioned combined theory.
+The main results are:
+
+- An implementation of Kapur's uniform interpolation algorithms for EUF and UTVPI.
+- A modification and implementation of Phase III of Kapur's EUF algorithm, with an application to membership testing for conjunctions of Horn clauses.
+- Experimental results demonstrating uniform interpolants and measuring the performance of the implementations.
+- A partially sound uniform interpolation algorithm for the combined theory of EUF and UTVPI, proved correct for a suitable fragment.
 
 ## References
 

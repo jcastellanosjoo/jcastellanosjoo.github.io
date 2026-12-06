@@ -1,0 +1,7 @@
+{%- assign first_character = include.url | slice: 0, 1 -%}
+{%- assign first_two_characters = include.url | slice: 0, 2 -%}
+{%- if first_character == '/' and first_two_characters != '//' -%}
+  {{- include.url | relative_url | escape -}}
+{%- else -%}
+  {{- include.url | escape -}}
+{%- endif -%}

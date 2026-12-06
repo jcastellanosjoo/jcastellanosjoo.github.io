@@ -27,37 +27,85 @@ When you are initially working on your website, it is very useful to be able to 
 1. Clone the repository and made updates as detailed above.
 
 ### Using a different IDE
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distributions and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    If you see error `Unable to locate package ruby-bundler`, `Unable to locate package nodejs `, run the following:
-    ```bash
-    sudo apt update && sudo apt upgrade -y
-    ```
-    then try running `sudo apt install ruby-dev ruby-bundler nodejs` again.
 
-    On MacOS the commands are:
+1. Install [rbenv and ruby-build](https://github.com/rbenv/rbenv#installation), initialize rbenv in your shell, and install Node.js. On macOS:
+
     ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
+    brew install rbenv ruby-build node
+    rbenv init
     ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
 
-    If you see file permission error like `Fetching bundler-2.6.3.gem ERROR:  While executing gem (Gem::FilePermissionError) You don't have write permissions for the /var/lib/gems/3.2.0 directory.` or `Bundler::PermissionError: There was an error while trying to write to /usr/local/bin.`
-    Install Gems Locally (Recommended):
+    Restart your shell after initialization. On Linux or Windows Subsystem for Linux, follow the rbenv installation instructions and install the build dependencies required by ruby-build and native gems.
+
+1. From the repository directory, install the Ruby version pinned in `.ruby-version`:
+
     ```bash
-    bundle config set --local path 'vendor/bundle'
+    rbenv install -s "$(cat .ruby-version)"
+    ruby -v
+    rbenv which ruby
     ```
-    then try run `bundle install` again. If succeeded, you should see a folder called `vendor` and `.bundle`.
 
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change to Markdown (*.md) and HTML files, while changes to the core template and configuration (i.e., `_config.yml`) will require stopping and restarting Jekyll.
-    You may also try `bundle exec jekyll serve -l -H localhost` to ensure jekyll to use specific dependencies on your own local machine.
+    Ruby should report `3.4.12`, and its path should be under your rbenv `versions` directory. The `.ruby-version` file selects this Ruby automatically when you enter the repository; the Gemfile also enforces this version.
 
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
+1. Install the Bundler version recorded in `Gemfile.lock`, then configure project-local gems:
+
+    ```bash
+    gem install bundler --version 4.0.15 --no-document
+    bundle config set --local path vendor/bundle
+    bundle install
+    ```
+
+    Gems are installed in `vendor/bundle`, and the local configuration is saved in `.bundle/config`. Both directories are ignored by Git. Keep `Gemfile.lock` in version control: it records the dependency versions needed to reproduce the build. Use `bundle install` when returning to the project; update dependencies deliberately with `bundle update` and review the resulting lockfile changes. Do not delete the lockfile as a troubleshooting step.
+
+1. Run `make build` to verify the site, or `make` to preview it at `http://localhost:4000/~jose.castellanosjoo/` on the `cs.unm.edu` branch. The preview rebuilds automatically after Markdown and HTML changes. Restart it after changing `_config.yml`.
+
+### UNM server deployment
+
+The `cs.unm.edu` branch publishes at
+`https://www.cs.unm.edu/~jose.castellanosjoo/`. Its `_config.yml` uses
+`url: https://www.cs.unm.edu` and `baseurl: /~jose.castellanosjoo`.
+Keep resource paths such as `/files/slides.pdf` independent of the account name;
+the templates add the configured base URL prefix when rendering links.
+
+Run `make deploy` to build and upload the site using SSH. The Makefile defaults
+are `DEPLOY_USER=jose.castellanosjoo`, `DEPLOY_HOST=moons.cs.unm.edu`, and
+`DEPLOY_PATH=~/public_html/`. These can be overridden on the command line.
+Run `make -n deploy` to inspect the commands without uploading anything.
+
+The GitHub Pages workflow is restricted to `master`, including manual runs.
+It does not upload the UNM branch to GitHub Pages or the UNM server.
+
+### JavaScript assets
+
+After changing JavaScript, run `npm install --no-package-lock` and
+`npm run build:js`, then commit the generated `assets/js/main.min.js` and
+`assets/js/plotly.min.js` alongside the source changes. The regular bundle contains
+navigation and theme controls. Plotly and its theme data load only on pages with
+`plotly` code blocks.
+
+### CV downloads and deployment
+
+Both CV download links use `/files/cv/cv.pdf`. The PDF comes from the public
+`typesAreSpaces/cv` submodule, tracking its `main` branch over HTTPS.
+`make build`, `make localhost` (also the default `make` target), and `make deploy`
+refresh that submodule before building or starting a preview. Run `make update-cv`
+to refresh it while a preview is already running. The update stops on network or
+checkout errors, or if `cv.pdf` is missing or invalid, instead of building with a
+missing download. Local changes that would be overwritten are not forced away.
+The update also stops if the CV repository's public `main` branch does not
+contain the website's recorded CV commit. Push CV commits before deploying the
+website so automatic refreshes cannot revert an unpublished CV update.
+
+On `master`, the GitHub Actions workflow in `.github/workflows/deploy.yml` refreshes the CV,
+builds the site, checks that the published PDF matches, and deploys on pushes to
+`master` or manual runs. In the repository's **Settings → Pages → Build and
+deployment**, select **GitHub Actions** as the source to use this workflow.
+CV-only changes appear on the next website deployment; they do not trigger one.
+The latest CV commit can differ from the submodule commit recorded in the website
+repository, so a local refresh may show `files/cv` as modified in `git status`.
+
+When running Jekyll directly or using Docker, run `make update-cv` on the host
+first; those entry points do not automatically refresh the CV.
 
 ## Using Docker
 

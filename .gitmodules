@@ -1,3 +1,4 @@
 [submodule "files/cv"]
 	path = files/cv
-	url = git@github.com:typesAreSpaces/cv
+	url = https://github.com/typesAreSpaces/cv.git
+	branch = main

@@ -1,43 +1,43 @@
 \---
 title: "BasicLemma"
-excerpt: "A maple package to compute Bezout-like polynomials for coprime and non-negative polynomials over compact semialgebraic sets. [Code](https://github.com/typesAreSpaces/BasicLemma) ![](/~jose.castellanosjoo/images/basic-lemma.png)"
+excerpt: "A Maple package for computing Bézout-like polynomials for coprime,
+nonnegative polynomials over compact semialgebraic sets.
+[Code](https://github.com/typesAreSpaces/BasicLemma)
+![](/images/basic-lemma.png)"
 collection: software
 tags:
-  - Computer Algebra
-  - Certificate Computation
-  - Real Algebraic Geometry
+- Computer Algebra
+- Certificate Computation
+- Real Algebraic Geometry
 order: 6
 \---
 
-The code is available [here](https://github.com/typesAreSpaces/BasicLemma)
+[Source code](https://github.com/typesAreSpaces/BasicLemma).
 
-The package `BasicLemma` implements the algorithm in Lemma 2.1 from
-(Kuhlmann et al. 2005).
+The package `BasicLemma` implements the algorithm from Lemma 2.1 of
+(Kuhlmann et al. 2005).
 
 ## Installation
 
-Use the `make` command at the root of the project to produce the maple
-library file `BasicLemma.mla`. Then, load the `BasicLemma` package by
-adding the following two lines at the beginning of your maple file:
+Run `make` from the project root to produce the Maple library file `BasicLemma.mla`. Then, load the `BasicLemma` package by
+adding the following two lines at the beginning of your Maple file:
 
     libname := libname, "<PATH-TO-BasicLemma>/BasicLemma.mla":
     with(BasicLemma):
 
 ## Usage and examples
 
-The command `lift` has the following inputs:
+The `lift` command takes the following inputs:
 
-- `f`: Denotes the first input polynomial
-- `g`: Denotes the second input polynomial
-- `basis`: Denotes a list of polynomials
-- `x`: Denotes the free variable of the ring of univariate polynomial
+- `f`: The first input polynomial
+- `g`: The second input polynomial
+- `basis`: A list of polynomials
+- `x`: The variable of the univariate polynomial ring
 
-The output of `lift` is a pair of polynomials `sigma`, `tau` such that
-$$sigma * f + tau * g = 1$$ and both `sigma`, `tau` are non-negative over
-the semialgebraic set associated to `basis`. For examples, check the
-directory `tests`.
+The output of `lift` is a pair of polynomials, `sigma` and `tau`, such that
+$$sigma * f + tau * g = 1$$ and both `sigma` and `tau` are nonnegative over the semialgebraic set associated with `basis`. See the `tests` directory for examples.
 
-For a simple example, we can execute
+For a simple example, run:
 
     libname := libname, "../BasicLemma.mla":
     with(BasicLemma):
@@ -59,8 +59,9 @@ The output is
 
 We can verify that
 $$(\frac{3}{16}x^2 - \frac{9}{16}x + \frac{1}{2}) \dot (x + 1)^3 + (\frac{3}{16}x^2 + \frac{9}{16}x + \frac{1}{2}) \dot (-(x - 1)^3) = 1 $$
-and both $$\frac{3}{16}x^2 - \frac{9}{16}x + \frac{1}{2}$$ and $$\frac{3}{16}x^2 + \frac{9}{16}x + \frac{1}{2}$$ are non-negative over the interval
-$$[-1, 1]$$ as these polynomials are non-negative over $$\mathbb{R}$$.
+and both $$\frac{3}{16}x^2 - \frac{9}{16}x + \frac{1}{2}$$ and
+$$\frac{3}{16}x^2 + \frac{9}{16}x + \frac{1}{2}$$ are nonnegative over the interval
+$$[-1, 1]$$ because these polynomials are nonnegative over $$\mathbb{R}$$.
 
 ## References
 

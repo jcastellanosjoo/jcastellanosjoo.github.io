@@ -8,7 +8,7 @@ date: 2017-01-23
 venue: 'Logic Journal of IGPL'
 slidesurl: 
 paperurl: 'https://academic.oup.com/jigpal/article-pdf/25/2/239/11036756/jzw065.pdf'
-bibtexurl: 'https://academic.oup.com/jigpal/article/25/2/239/2938066#'
+bibtexurl: '/files/equivalence_rc_paraconsistent.bib'
 citation: 'M. Osorio and J. Castellanos Joo, “Equivalence among RC-type paraconsistent logics”, Logic Journal of IGPL, jzw065, Jan. 2017, ISSN: 1368-9894. DOI: 10.1093/jigpal/jzw065'
 ---
-In this article we review several paraconsistent logics from different authors to ‘close the gaps’ between them. Since paraconsistent logics is a broad area of research, it is possible that equivalent paraconsistent logics have different names. What we meant is that we provide connections between the logics studied comparing their different semantical approaches for a near future be able to obtain missing semantical characterization of different logics. We are introducing the term $$RC$$-type logics to denote a class of logics that extends $$C_\omega$$ and satisfies the RC rule.
+This article reviews several paraconsistent logics introduced by different authors and clarifies the connections between them. Because paraconsistent logic is a broad area of research, equivalent systems may be known by different names. We compare their semantic approaches to lay the groundwork for obtaining semantic characterizations that are currently missing. We introduce the term $$RC$$-type logics for a class of logics that extend $$C_\omega$$ and satisfy the RC rule.
