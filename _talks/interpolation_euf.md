@@ -1,5 +1,5 @@
 ---
-title: "A new interpolation algorithm for the theory of Equality with Uninterpreted Functions"
+title: "A new interpolation algorithm for the theory of equality with uninterpreted functions"
 collection: talks
 type: "Talk"
 permalink: /talks/interpolation_euf

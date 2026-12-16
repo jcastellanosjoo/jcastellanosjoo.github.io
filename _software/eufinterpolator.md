@@ -1,6 +1,6 @@
 ---
 title: "EUFInterpolator"
-excerpt: "Master’s thesis work implementing new interpolation algorithms
+excerpt: "Master’s thesis implementation of interpolation algorithms
 for equality with uninterpreted functions (EUF), octagonal formulas,
 and their combination.
 [Code](https://github.com/typesAreSpaces/EUFInterpolator)

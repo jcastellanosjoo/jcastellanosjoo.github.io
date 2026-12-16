@@ -3,7 +3,7 @@ title: "Computing certificates in compact quadratic modules in $$\\mathbb{R}[x]$
 collection: talks
 type: "Talk"
 permalink: /talks/thesis_proposal_defense
-venue: "Thesis Proposal Defense"
+venue: "Dissertation proposal defense, University of New Mexico"
 date: 2023-09-13
 location: "Albuquerque, New Mexico, USA"
 slidesurl: '/files/thesis-proposal-defense-v4.pdf'

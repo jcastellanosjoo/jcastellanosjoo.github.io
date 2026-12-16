@@ -6,7 +6,7 @@ title: >
 collection: talks
 type: "Talk"
 permalink: /talks/thesis_defense
-venue: "Thesis Defense"
+venue: "Ph.D. dissertation defense, University of New Mexico"
 date: 2026-05-25
 location: "Albuquerque, New Mexico, USA"
 slidesurl: '/files/Thesis_Defense.pdf'

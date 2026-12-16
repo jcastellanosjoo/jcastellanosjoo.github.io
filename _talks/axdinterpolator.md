@@ -1,5 +1,5 @@
 ---
-title: "$$AXD$$Interpolator A Tool for Computing Interpolants for Arrays with MaxDiff"
+title: "AXDInterpolator: A Tool for Computing Interpolants for Arrays with MaxDiff"
 collection: talks
 type: "Talk"
 permalink: /talks/axdinterpolator

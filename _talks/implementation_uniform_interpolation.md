@@ -3,7 +3,7 @@ title: "Implementation of Uniform Interpolation Algorithms"
 collection: talks
 type: "Talk"
 permalink: /talks/implementation_uniform_interpolation
-venue: "Master’s Thesis Defense, University of New Mexico"
+venue: "Master’s thesis defense, University of New Mexico"
 date: 2020-10-20
 location: "Albuquerque, New Mexico, USA"
 slidesurl: '/files/master_thesis_defense_2020.pdf'

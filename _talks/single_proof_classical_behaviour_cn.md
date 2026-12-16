@@ -3,7 +3,7 @@ title: "A Single Proof of Classical Behaviour in da Costa's $$C_n$$ systems"
 collection: talks
 type: "Talk"
 permalink: /talks/single_proof_classical_behaviour_cn
-venue: "Ninth Latin American Workshop on Logic/Languages, Algorithms and New Methods of Reasoning LANMR"
+venue: "9th Latin American Workshop on Logic/Languages, Algorithms and New Methods of Reasoning (LANMR)"
 date: 2014-11-01
 location: "Valle de Bravo, Mexico, Mexico"
 ---

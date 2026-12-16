@@ -1,5 +1,5 @@
 ---
-title: "Computing Certificates in Archimedean Univariate Saturated Quadratic Modules"
+title: "Computing certificates in Archimedean univariate saturated quadratic modules"
 collection: publications
 category: preprints
 permalink: /publication/sat_qm_certificates
@@ -7,7 +7,7 @@ excerpt:
 date: 2026-04-18
 venue: 'arXiv'
 paperurl: 'https://arxiv.org/abs/2605.18980'
-citation: 'J. Castellanos Joo and D. Kapur, Computing certificates in archimedean univariate saturated quadratic modules, 2026. arXiv: 2605.18980 [cs.SC]'
+citation: 'J. A. Castellanos Joo and D. Kapur, Computing certificates in Archimedean univariate saturated quadratic modules, 2026. arXiv: 2605.18980 [cs.SC].'
 ---
 We present a new symbolic algorithm for computing sums of squares multipliers (certificates) that witness the membership of nonnegative univariate polynomials in a saturated univariate quadratic module. Certificates are first computed in terms of the natural generators introduced by Kuhlmann and Marshall for an Archimedean saturated quadratic module. These natural generators can be read directly from a semialgebraic set. In the univariate case, an Archimedean quadratic module is also a preordering because it is closed under multiplication. However, certificate representations differ depending on whether a polynomial is viewed as a member of a quadratic module or a preordering.
 

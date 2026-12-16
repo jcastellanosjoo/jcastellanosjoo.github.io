@@ -7,6 +7,7 @@ author_profile: true
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
+{% assign appointments = site.teaching | sort: "order" | reverse %}
+{% for post in appointments %}
   {% include archive-single.html %}
 {% endfor %}

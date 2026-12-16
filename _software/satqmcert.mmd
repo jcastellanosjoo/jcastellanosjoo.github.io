@@ -1,7 +1,7 @@
 \---
 title: "SatQMCert"
 excerpt: "A Maple package for computing membership certificates in
-Archimedean saturated quadratic modules.
+Archimedean saturated quadratic modules using a fully symbolic algorithm.
 [Code](https://github.com/typesAreSpaces/SatQMCert)
 ![](/images/sat-qm-cert.png)"
 collection: software
@@ -22,7 +22,7 @@ The `SatQMCert` package implements the algorithm in [@castellanosjoo2026computin
   This Maple package implements the algorithm from Lemma 2.1 of (Kuhlmann
   et al. 2005).
 - [StrictlyPositiveCert](https://github.com/typesAreSpaces/StrictlyPositiveCert):
-  This Maple package implements Algorithm 4 from (Shang et al. 2025), which computes certificates of strictly positive polynomials in Archimedean quadratic modules.
+  This Maple package implements Algorithm 4 from [@shang2027computingcertificatesstrictlypositive], which computes certificates for strictly positive polynomials in Archimedean quadratic modules.
 - (Optional) [RealCertify](https://gricad-gitlab.univ-grenoble-alpes.fr/magronv/RealCertify):
   `RealCertify` is a Maple package that also computes certificates of strictly positive polynomials over Archimedean quadratic modules. It can be used instead of `StrictlyPositiveCert` and is used in some comparison benchmarks.
 
@@ -53,9 +53,3 @@ See the `tests` directory for examples.
 Kuhlmann, S., M. Marshall, and N. Schwartz. 2005. *Positivity, Sums of
 Squares and the Multi-Dimensional Moment Problem II*. 5 (4): 583--606.
 <https://doi.org/10.1515/advg.2005.5.4.583>.
-
-
-
-Shang, Weifeng, Chenqi Mou, Jose Abel Castellanos Joo, and Deepak Kapur. 2025. *Computing Certificates of Strictly Positive Polynomials in
-Archimedean Quadratic Modules*. <https://arxiv.org/abs/2503.11119>.
-
